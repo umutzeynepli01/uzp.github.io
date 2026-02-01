@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umut Zeynepli | Kişisel Web Sitesi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070d;
+      --card: #12121a;
+      --neon1: #00f6ff;
+      --neon2: #b026ff;
+      --neon3: #00ff9c;
+      --text: #eaeaf0;
+      --muted: #9a9aa6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #111122, var(--bg));
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Neon particles background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--neon1) 1px, transparent 1px);
+      background-size: 80px 80px;
+      opacity: 0.06;
+      animation: moveBg 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes moveBg {
+      from { background-position: 0 0; }
+      to { background-position: 400px 400px; }
+    }
+
+    header {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 4rem;
+      gap: 3rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      filter: grayscale(100%) contrast(1.1);
+      box-shadow:
+        0 0 20px var(--neon1),
+        0 0 50px var(--neon2),
+        0 0 90px rgba(0, 255, 156, 0.4);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%,100% { box-shadow: 0 0 20px var(--neon1), 0 0 50px var(--neon2); }
+      50% { box-shadow: 0 0 40px var(--neon3), 0 0 80px var(--neon2); }
+    }
+
+    .hero-text h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, var(--neon1), var(--neon2), var(--neon3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textGlow 4s linear infinite;
+    }
+
+    @keyframes textGlow {
+      0% { filter: drop-shadow(0 0 5px var(--neon1)); }
+      50% { filter: drop-shadow(0 0 15px var(--neon2)); }
+      100% { filter: drop-shadow(0 0 5px var(--neon3)); }
+    }
+
+    section {
+      padding: 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #151522, #0f0f18);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 0 25px rgba(0, 246, 255, 0.15);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      margin-bottom: 1rem;
+      color: var(--neon1);
+    }
+
+    .skills .skill {
+      margin-bottom: 1rem;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 20px;
+      background: #1a1a2a;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon1), var(--neon3));
+      box-shadow: 0 0 10px var(--neon1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    @media (max-width: 900px) {
+      header { grid-template-columns: 1fr; text-align: center; }
+      .hero-img img { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero-text">
+      <h1>Umut Zeynepli</h1>
+      <p>Merhaba, ben Umut Zeynepli. 21 yaşındayım, Mersin doğumluyum. Bilgisayar alanında eğitim aldım ve teknolojiyle iç içe bir yolculuk içindeyim.</p>
+    </div>
+    <div class="hero-img">
+      <!-- Görsel dosya adını kahraman_kostas.jpeg olarak klasöre ekle -->
+      <img src="data:umutzeynepli.jpg" alt="Umut Zeynepli" />
+    </div>
+  </header>
+
+  <section>
+    <div class="card">
+      <h2>Hakkımda</h2>
+      <p>Özel insanım. Bilgisayar, yazılım ve teknik konulara ilgim var. Sürekli öğrenmeyi ve kendimi geliştirmeyi seviyorum.</p>
+    </div>
+
+    <div class="card">
+      <h2>Eğitim</h2>
+      <ul>
+        <li>🎓 Şehit Ali Öztaş Meslek Lisesi – Bilgisayar Mezunu</li>
+      </ul>
+    </div>
+
+    <div class="card skills">
+      <h2>Yetenekler</h2>
+      <div class="skill">Bilgisayar Tamiri<div class="bar"><span style="width:85%"></span></div></div>
+      <div class="skill">Programlama<div class="bar"><span style="width:70%"></span></div></div>
+      <div class="skill">Teknik Destek<div class="bar"><span style="width:80%"></span></div></div>
+    </div>
+
+    <div class="card contact">
+      <h2>İletişim</h2>
+      <p>📧 E‑posta: <a href="mailto:umutzeynepli33@gmail.com">umutzeynepli33@gmail.com</a></p>
+      <p>📍 Konum: Adana / Seyhan / Türkiye</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Umut Zeynepli • Neon Dark Personal Website
+  </footer>
+
+</body>
+</html>
