@@ -7,24 +7,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #07070d;
-      --card: #12121a;
-      --neon1: #00f6ff;
-      --neon2: #b026ff;
-      --neon3: #00ff9c;
-      --text: #eaeaf0;
-      --muted: #9a9aa6;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --primary: #c40018; /* kırmızı */
+      --primary-dark: #8f0012;
+      --text: #111111;
+      --muted: #555555;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', sans-serif;
-      background: radial-gradient(circle at top, #111122, var(--bg));
+      background:
+        linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+        url('https://images.unsplash.com/photo-1603979649806-5299879db16b?auto=format&fit=crop&w=3000&q=80') center / cover no-repeat fixed;
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
     }
+
+    /* Slideshow background */
+    .bg-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: -1; /* içerikten hemen arkada */
+    }
+
+    .bg-slideshow::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45); /* çok koyu değildi, fotoğraf görünsün */
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .bg-slide.active { opacity: 1; }
 
     /* Neon particles background */
     body::before {
@@ -72,13 +99,12 @@
     }
 
     .hero-text h1 {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 3rem;
       margin-bottom: 1rem;
-      background: linear-gradient(90deg, var(--neon1), var(--neon2), var(--neon3));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: textGlow 4s linear infinite;
+      color: var(--primary);
+      font-weight: 700;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.35);
     }
 
     @keyframes textGlow {
@@ -94,18 +120,20 @@
     }
 
     .card {
-      background: linear-gradient(180deg, #151522, #0f0f18);
-      border-radius: 18px;
+      background: var(--card);
+      border-radius: 14px;
       padding: 2rem;
       margin-bottom: 2rem;
-      box-shadow: 0 0 25px rgba(0, 246, 255, 0.15);
-      border: 1px solid rgba(255,255,255,0.05);
+      border: 1px solid #e5e5e5;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
 
     h2 {
-      font-family: 'Orbitron', sans-serif;
+      font-family: 'Inter', sans-serif;
       margin-bottom: 1rem;
-      color: var(--neon1);
+      color: var(--primary);
+      font-weight: 600;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
     }
 
     .skills .skill {
@@ -115,15 +143,14 @@
     .bar {
       height: 10px;
       border-radius: 20px;
-      background: #1a1a2a;
+      background: #e5e5e5; /* açık gri zemin */
       overflow: hidden;
     }
 
     .bar span {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, var(--neon1), var(--neon3));
-      box-shadow: 0 0 10px var(--neon1);
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
     }
 
     footer {
@@ -140,16 +167,22 @@
   </style>
 </head>
 <body>
+  
+    <div class="bg-slide" style="background-image:url('data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=')"></div>
+    <div class="bg-slide" style="background-image:url('data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=')"></div>
+    <div class="bg-slide" style="background-image:url('data:image/jpeg;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=')"></div>
+  </div>
+    <div class="bg-slide" style="background-image:url('./pexels-matheusnatan-3394939.jpg')"></div>
+    <div class="bg-slide" style="background-image:url('./pexels-sahibuz-zaman-859110584-30883274.jpg')"></div>
+    <div class="bg-slide" style="background-image:url('./pexels-sahibuz-zaman-859110584-35389651.jpg')"></div>
+  </div>
 
   <header>
     <div class="hero-text">
       <h1>Umut Zeynepli</h1>
       <p>Merhaba, ben Umut Zeynepli. 21 yaşındayım, Mersin doğumluyum. Bilgisayar alanında eğitim aldım ve teknolojiyle iç içe bir yolculuk içindeyim.</p>
     </div>
-    <div class="hero-img">
-      <!-- Görsel dosya adını kahraman_kostas.jpeg olarak klasöre ekle -->
-      <img src="data:umutzeynepli.jpg" alt="Umut Zeynepli" />
-    </div>
+    <div class="hero-img"></div>
   </header>
 
   <section>
@@ -183,5 +216,6 @@
     © 2026 Umut Zeynepli • Neon Dark Personal Website
   </footer>
 
+  
 </body>
 </html>
